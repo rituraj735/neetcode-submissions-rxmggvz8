@@ -1,0 +1,29 @@
+class Solution {
+public:
+    int N, M;
+    vector<vector<int>> visited;
+    int dfs(vector<vector<int>>&grid,int r, int c){
+        if(r<0 || c<0 || r>=N || c>=M || visited[r][c] || grid[r][c]==0) return 0;
+        visited[r][c] = 1;
+        return 1+ dfs(grid,r,c-1)+
+        dfs(grid,r,c+1)+
+        dfs(grid,r-1,c)+
+        dfs(grid,r+1,c);;
+    }
+    int maxAreaOfIsland(vector<vector<int>>& grid) {
+        int ans=0;
+        N = grid.size();
+        M = grid[0].size();
+        visited.assign(N,vector<int>(M,0));
+        for(int r=0; r<N; r++){
+            for(int c=0; c<M; c++){
+                if(grid[r][c]==1 && !visited[r][c]){
+
+                    ans = max(dfs(grid,r,c),ans);
+                    
+                }
+            }
+        }
+        return ans;
+    }
+};
